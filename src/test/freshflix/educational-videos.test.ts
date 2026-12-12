@@ -1,12 +1,13 @@
 import { describe, it, expect } from 'vitest';
-import { educationalVideos, educationGroups, findEducationGroup, educationCard, interleaveEducation } from '@/lib/freshflix/educational-videos';
+import { educationalVideos, educationGroups, findEducationGroup, educationCard, interleaveEducation, filterEducationVideos, educationFilterOptions } from '@/lib/freshflix/educational-videos';
+import glorious from '@/data/freshflix/glorious-videos.json';
 import { youtubeLesson } from '@/lib/youtube-links';
 import { githubPagesPaths } from '../../../scripts/github-pages-config';
 
 describe('Fresh TV educational catalog', () => {
   it('imports only valid individual YouTube videos, once per ID', () => {
-    expect(educationalVideos.length).toBe(586);
-    expect(new Set(educationalVideos.map(v => v.id)).size).toBe(586);
+    expect(educationalVideos.length).toBe(2572);
+    expect(new Set(educationalVideos.map(v => v.id)).size).toBe(2572);
     expect(educationalVideos.every(v => youtubeLesson(`https://youtu.be/${v.id}`))).toBe(true);
   });
   it.each([['nursery', 'baby'], ['primary', 'p6'], ['secondary', 's2']])('includes %s videos from %s', (level, category) => {
@@ -22,7 +23,33 @@ describe('Fresh TV educational catalog', () => {
   it.each(['biology', 'science'])('provides %s subject videos without unrelated lessons', subject => {
     const group = findEducationGroup(subject);
     expect(group?.videos.length).toBeGreaterThan(0);
-    expect(group?.videos.every(v => new RegExp(`\\b${subject}\\b`, 'i').test(v.title))).toBe(true);
+    expect(group?.videos.every(v => v.curriculum.some(t => t.subject.toLowerCase() === subject))).toBe(true);
+  });
+  it('preserves all valid historical videos and their explicit class/subject/topic assignments', () => {
+    expect(glorious).toHaveLength(2105);
+    const byId = new Map(educationalVideos.map(v => [v.id, v]));
+    for (const entry of glorious) {
+      const subject = entry.category === 'Maths' ? 'Mathematics' : entry.category === 'ICT' ? 'Computer Studies' : entry.category;
+      expect(byId.get(entry.src)?.curriculum).toEqual(expect.arrayContaining([expect.objectContaining({ level: 'primary', subject, topic: entry.topic.trim() })]));
+    }
+    expect(byId.get('SS6PwrpUNmQ')?.curriculum).toContainEqual({ level: 'primary', classKey: 'p7', subject: 'Mathematics', topic: 'Construction' });
+  });
+  it('filters lessons by all four tiers, including explicit subjects absent from titles', () => {
+    const videos = filterEducationVideos(educationalVideos, { level: 'primary', classKey: 'p7', subject: 'Mathematics', topic: 'Construction' });
+    expect(videos.map(v => v.id)).toContain('SS6PwrpUNmQ');
+    expect(videos.every(v => v.curriculum.some(t => t.level === 'primary' && t.classKey === 'p7' && t.subject === 'Mathematics' && t.topic === 'Construction'))).toBe(true);
+  });
+  it('does not mix unrelated assignments on a duplicate video', () => {
+    const sample = educationalVideos[0];
+    if (!sample) throw new Error('Missing lesson');
+    const videos = [{ ...sample, curriculum: [{ level: 'primary', classKey: 'p6', subject: 'Science', topic: 'Sound' }, { level: 'primary', classKey: 'p7', subject: 'English', topic: 'Letters' }] }];
+    expect(filterEducationVideos(videos, { classKey: 'p6', subject: 'English' })).toEqual([]);
+  });
+  it('limits topic choices to the selected level, class and subject', () => {
+    const options = educationFilterOptions(educationalVideos, { level: 'primary', classKey: 'p7', subject: 'Mathematics' });
+    expect(options.topic).toContain('Construction');
+    expect(options.topic).not.toContain('Letter Writing');
+    expect(educationFilterOptions(educationalVideos, { level: 'nursery' }).classKey).not.toContain('p7');
   });
   it('keeps each YouTube ID on the shared card for lesson navigation', () => {
     const video = educationalVideos[0];

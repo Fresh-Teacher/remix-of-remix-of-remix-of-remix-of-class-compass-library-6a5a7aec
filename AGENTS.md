@@ -55,4 +55,4 @@ use the editor.
 - Validate every library redirect with the same host/path allowlist; resolve extensionless Sharebility links through HEAD metadata, so PDF readers and filenames use the actual file without opening a general proxy.
 - Beta listings include validated YouTube lessons and Sharebility download-manager links; Google usercontent uses provider access controls rather than proxy fetching.
 
-- Educational videos use a deduplicated validated snapshot generated from Beta resources, dedicated Fresh TV collection/detail routes, and shared LandscapeCard/MoviePlayer components, so documents and movie IDs remain unchanged.
+- Educational videos use a deduplicated validated snapshot generated from Beta resources and the frozen Glorious catalog, dedicated Fresh TV collection/detail routes, and shared LandscapeCard/MoviePlayer components, so documents and movie IDs remain unchanged. Keep curriculum assignments as level/class/subject/topic tuples per video and match filters against one tuple to prevent false combinations across duplicate source entries; collection filters live in URL search and reset downstream selections.

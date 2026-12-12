@@ -1,5 +1,8 @@
 # Fresh TV educational videos
 
+- [ ] Merge the historical Glorious lessons with Beta videos, preserving unique IDs and curriculum assignments.
+- [ ] Add cascading level, class, subject and topic browsing to collections and lesson pages.
+- [ ] Verify the merged catalog, filter history, shared playback and phone/desktop layouts.
 - [x] Integrate 586 validated Beta YouTube lessons with level, class, and subject shelves.
 - [x] Reuse Fresh TV cards, navigation and movie playback; verify desktop, phone, and 75 focused tests.
 
