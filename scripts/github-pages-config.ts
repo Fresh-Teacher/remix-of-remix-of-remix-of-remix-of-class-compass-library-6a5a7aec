@@ -2,6 +2,8 @@ import resources from '../src/data/resource-manifest.json';
 import legacy from '../src/data/legacy/manifest.json';
 // Checked-in copy of the category list (kept in step by src/test/sitemap.test.ts); the app's own list needs path aliases this file cannot use.
 import categorySlugs from '../src/data/freshflix/category-slugs.json';
+import lessons from '../src/data/freshflix/educational-videos.json';
+import { educationGroups } from '../src/lib/freshflix/educational-videos';
 
 export const MAX_STATIC_PAGES = 2000;
 export function githubPagesPaths() {
@@ -12,6 +14,8 @@ export function githubPagesPaths() {
     // Static entertainment entry pages; individual title links still use the 404.html app shell.
     '/freshflix', '/freshflix/live', '/freshflix/series', '/freshflix/search', '/freshflix/about', '/freshflix/disclaimer',
     '/freshflix/privacy', '/freshflix/terms', '/freshflix/dmca',
+    ...lessons.map(video => `/freshflix/lesson/${video.id}`),
+    ...educationGroups.map(group => `/freshflix/education/${group.slug}`),
     ...categorySlugs.map(slug => `/freshflix/category/${slug}`),
     ...Object.keys(resources).map(path => `/${path}`),
     ...Object.keys(legacy).filter(path => path !== 'index.html').map(path => `/${path}`)])];

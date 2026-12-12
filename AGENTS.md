@@ -48,9 +48,11 @@ use the editor.
 - Standalone media rewriting leaves absolute third-party asset URLs unchanged when no project pointer owns their path; provider sites can use the same URL shape.
 - Verify GitHub Pages exports in an isolated copy without DEV_SERVER__PROJECT_PATH or LOVABLE_SANDBOX; preview-only prerender settings disable redirects and are not representative of GitHub Actions.
 - Keep Radio entry pages and stats destinations in githubPagesPaths, including the sitemap-listed live directory; Pages has no SSR fallback for missing exported pages.
-- New Documents (Beta) lives in src/data/new-documents (one JSON per category) and /new-documents/$category, reusing the shared listing; keep it out of the main catalog and sitemap until the owner approves integration.
+- New Documents (Beta) lives in src/data/new-documents (one JSON per category) and /new-documents/$category, reusing the shared listing; keep non-video resources separate; approved YouTube lessons appear in Fresh TV.
 - Readers and whole-file downloads of CORS-blocked public library documents use /api/public/test-document via testDocumentPreviewUrl; restrict hosts, paths and file formats so it never becomes an open proxy. Resolve PDF reader URLs against the parent page before loading PDF.js, because srcDoc has an about:srcdoc location.
 - Recognise Google file links through the shared google-documents parser for listings, previews and downloads; use provider iframe previews and browser download/export links rather than fetching Google interstitials or bypassing access permissions.
 - Use the shared document MIME map and final URL/Content-Disposition for streamed files and download blobs; allowlisted library non-PDF files use download/open controls instead of unreliable external embeds.
 - Validate every library redirect with the same host/path allowlist; resolve extensionless Sharebility links through HEAD metadata, so PDF readers and filenames use the actual file without opening a general proxy.
 - Beta listings include validated YouTube lessons and Sharebility download-manager links; Google usercontent uses provider access controls rather than proxy fetching.
+
+- Educational videos use a deduplicated validated snapshot generated from Beta resources, dedicated Fresh TV collection/detail routes, and shared LandscapeCard/MoviePlayer components, so documents and movie IDs remain unchanged.

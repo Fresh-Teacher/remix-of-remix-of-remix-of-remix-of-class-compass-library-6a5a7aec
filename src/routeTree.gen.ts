@@ -48,6 +48,8 @@ import { Route as RadioTop10RouteImport } from './routes/radio.top10'
 import { Route as ApiPublicMovieDataRouteImport } from './routes/api/public/movie-data'
 import { Route as ApiPublicTestDocumentRouteImport } from './routes/api/public/test-document'
 import { Route as FreshflixCategorySlugRouteImport } from './routes/freshflix.category.$slug'
+import { Route as FreshflixEducationSlugRouteImport } from './routes/freshflix.education.$slug'
+import { Route as FreshflixLessonIdRouteImport } from './routes/freshflix.lesson.$id'
 import { Route as FreshflixMovieIdRouteImport } from './routes/freshflix.movie.$id'
 import { Route as FreshflixTvIdRouteImport } from './routes/freshflix.tv.$id'
 import { Route as RadioArtistArtistIdRouteImport } from './routes/radio.artist.$artistId'
@@ -250,6 +252,16 @@ const FreshflixCategorySlugRoute = FreshflixCategorySlugRouteImport.update({
   path: '/category/$slug',
   getParentRoute: () => FreshflixRoute,
 } as any)
+const FreshflixEducationSlugRoute = FreshflixEducationSlugRouteImport.update({
+  id: '/education/$slug',
+  path: '/education/$slug',
+  getParentRoute: () => FreshflixRoute,
+} as any)
+const FreshflixLessonIdRoute = FreshflixLessonIdRouteImport.update({
+  id: '/lesson/$id',
+  path: '/lesson/$id',
+  getParentRoute: () => FreshflixRoute,
+} as any)
 const FreshflixMovieIdRoute = FreshflixMovieIdRouteImport.update({
   id: '/movie/$id',
   path: '/movie/$id',
@@ -321,6 +333,8 @@ export interface FileRoutesByFullPath {
   '/api/public/movie-data': typeof ApiPublicMovieDataRoute
   '/api/public/test-document': typeof ApiPublicTestDocumentRoute
   '/freshflix/category/$slug': typeof FreshflixCategorySlugRoute
+  '/freshflix/education/$slug': typeof FreshflixEducationSlugRoute
+  '/freshflix/lesson/$id': typeof FreshflixLessonIdRoute
   '/freshflix/movie/$id': typeof FreshflixMovieIdRoute
   '/freshflix/tv/$id': typeof FreshflixTvIdRoute
   '/radio/artist/$artistId': typeof RadioArtistArtistIdRoute
@@ -366,6 +380,8 @@ export interface FileRoutesByTo {
   '/api/public/movie-data': typeof ApiPublicMovieDataRoute
   '/api/public/test-document': typeof ApiPublicTestDocumentRoute
   '/freshflix/category/$slug': typeof FreshflixCategorySlugRoute
+  '/freshflix/education/$slug': typeof FreshflixEducationSlugRoute
+  '/freshflix/lesson/$id': typeof FreshflixLessonIdRoute
   '/freshflix/movie/$id': typeof FreshflixMovieIdRoute
   '/freshflix/tv/$id': typeof FreshflixTvIdRoute
   '/radio/artist/$artistId': typeof RadioArtistArtistIdRoute
@@ -414,6 +430,8 @@ export interface FileRoutesById {
   '/api/public/movie-data': typeof ApiPublicMovieDataRoute
   '/api/public/test-document': typeof ApiPublicTestDocumentRoute
   '/freshflix/category/$slug': typeof FreshflixCategorySlugRoute
+  '/freshflix/education/$slug': typeof FreshflixEducationSlugRoute
+  '/freshflix/lesson/$id': typeof FreshflixLessonIdRoute
   '/freshflix/movie/$id': typeof FreshflixMovieIdRoute
   '/freshflix/tv/$id': typeof FreshflixTvIdRoute
   '/radio/artist/$artistId': typeof RadioArtistArtistIdRoute
@@ -463,6 +481,8 @@ export interface FileRouteTypes {
     | '/api/public/movie-data'
     | '/api/public/test-document'
     | '/freshflix/category/$slug'
+    | '/freshflix/education/$slug'
+    | '/freshflix/lesson/$id'
     | '/freshflix/movie/$id'
     | '/freshflix/tv/$id'
     | '/radio/artist/$artistId'
@@ -508,6 +528,8 @@ export interface FileRouteTypes {
     | '/api/public/movie-data'
     | '/api/public/test-document'
     | '/freshflix/category/$slug'
+    | '/freshflix/education/$slug'
+    | '/freshflix/lesson/$id'
     | '/freshflix/movie/$id'
     | '/freshflix/tv/$id'
     | '/radio/artist/$artistId'
@@ -555,6 +577,8 @@ export interface FileRouteTypes {
     | '/api/public/movie-data'
     | '/api/public/test-document'
     | '/freshflix/category/$slug'
+    | '/freshflix/education/$slug'
+    | '/freshflix/lesson/$id'
     | '/freshflix/movie/$id'
     | '/freshflix/tv/$id'
     | '/radio/artist/$artistId'
@@ -857,6 +881,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FreshflixCategorySlugRouteImport
       parentRoute: typeof FreshflixRoute
     }
+    '/freshflix/education/$slug': {
+      id: '/freshflix/education/$slug'
+      path: '/education/$slug'
+      fullPath: '/freshflix/education/$slug'
+      preLoaderRoute: typeof FreshflixEducationSlugRouteImport
+      parentRoute: typeof FreshflixRoute
+    }
+    '/freshflix/lesson/$id': {
+      id: '/freshflix/lesson/$id'
+      path: '/lesson/$id'
+      fullPath: '/freshflix/lesson/$id'
+      preLoaderRoute: typeof FreshflixLessonIdRouteImport
+      parentRoute: typeof FreshflixRoute
+    }
     '/freshflix/movie/$id': {
       id: '/freshflix/movie/$id'
       path: '/movie/$id'
@@ -914,6 +952,8 @@ interface FreshflixRouteChildren {
   FreshflixWatchlistRoute: typeof FreshflixWatchlistRoute
   FreshflixIndexRoute: typeof FreshflixIndexRoute
   FreshflixCategorySlugRoute: typeof FreshflixCategorySlugRoute
+  FreshflixEducationSlugRoute: typeof FreshflixEducationSlugRoute
+  FreshflixLessonIdRoute: typeof FreshflixLessonIdRoute
   FreshflixMovieIdRoute: typeof FreshflixMovieIdRoute
   FreshflixTvIdRoute: typeof FreshflixTvIdRoute
 }
@@ -930,6 +970,8 @@ const FreshflixRouteChildren: FreshflixRouteChildren = {
   FreshflixWatchlistRoute: FreshflixWatchlistRoute,
   FreshflixIndexRoute: FreshflixIndexRoute,
   FreshflixCategorySlugRoute: FreshflixCategorySlugRoute,
+  FreshflixEducationSlugRoute: FreshflixEducationSlugRoute,
+  FreshflixLessonIdRoute: FreshflixLessonIdRoute,
   FreshflixMovieIdRoute: FreshflixMovieIdRoute,
   FreshflixTvIdRoute: FreshflixTvIdRoute,
 }

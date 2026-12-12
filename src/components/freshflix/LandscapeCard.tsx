@@ -11,12 +11,12 @@ import { posterSrcSet } from "@/lib/freshflix/data-saving";
 const SERIES_ROW_TITLE = "Luganda Series";
 import { TranslatedLabel, VjThumbnailPill } from "@/components/freshflix/TranslatedLabel";
 
-export const LandscapeCard = memo(function LandscapeCard({ m, grid = false }: { m: MediaCardData; grid?: boolean; priority?: boolean }) {
+export const LandscapeCard = memo(function LandscapeCard({ m, grid = false }: { m: MediaCardData & { lessonId?: string }; grid?: boolean; priority?: boolean }) {
   const { src, loaded, imgRef, onLoad, onError } = useMovieImage(m);
   const luganda = { vj: m.kind === "movie" || m.id < 0 ? cardVjOf(m) : null };
   const inner = (
     <>
-      <div className={`poster-frame aspect-[2/3] ${src && !loaded ? "img-shimmer" : ""}`}>
+      <div className={`poster-frame ${m.lessonId ? "aspect-video" : "aspect-[2/3]"} ${src && !loaded ? "img-shimmer" : ""}`}>
         {src ? (
           <img key={src} ref={imgRef} src={src} srcSet={posterSrcSet(src)} sizes={grid ? "(min-width: 1280px) 352px, (min-width: 640px) calc((100vw - 104px) / 3), calc((100vw - 44px) / 2)" : "(min-width: 640px) 176px, calc((100vw - 56px) / 2)"} alt={m.title} loading="lazy" fetchPriority="auto" decoding="async" onLoad={onLoad} onError={onError} className="h-full w-full object-contain" />
         ) : (
@@ -27,25 +27,31 @@ export const LandscapeCard = memo(function LandscapeCard({ m, grid = false }: { 
         )}
         <VjThumbnailPill vj={luganda.vj} />
       </div>
-      <p className={`mt-2 px-0.5 text-sm font-semibold text-foreground ${grid ? "line-clamp-2" : "truncate"}`}>{m.title}</p>
-      <TranslatedLabel badge={badgeOf(m)} />
+      <p className={`mt-2 px-0.5 text-sm font-semibold text-foreground ${grid || m.lessonId ? "line-clamp-2" : "truncate"}`}>{m.title}</p>
+      {m.lessonId ? <p className="mt-1 text-xs text-muted-foreground">Educational video</p> : <TranslatedLabel badge={badgeOf(m)} />}
     </>
   );
   const cls = grid ? "group block min-w-0 w-full" : "landscape-card group block shrink-0";
-  return m.kind === "tv" ? (
+  return m.lessonId ? (
+    <Link to="/freshflix/lesson/$id" preload={false} params={{ id: m.lessonId }} className={cls}>{inner}</Link>
+  ) : m.kind === "tv" ? (
     <Link to="/freshflix/tv/$id" preload={false} params={{ id: String(m.id) }} className={cls}>{inner}</Link>
   ) : (
     <Link to="/freshflix/movie/$id" preload={false} params={{ id: String(m.id) }} search={releaseSearch(m, luganda.vj)} className={cls}>{inner}</Link>
   );
 });
 
-export const LandscapeRow = memo(function LandscapeRow({ title, items, priority = false }: { title: string; items: MediaCardData[]; priority?: boolean }) {
+export const LandscapeRow = memo(function LandscapeRow({ title, items, priority = false, educationSlug }: { title: string; items: (MediaCardData & { lessonId?: string })[]; priority?: boolean; educationSlug?: string }) {
   if (!items.length) return null;
   const slug = getCategorySlugByTitle(title);
   return (
     <section className="mt-8">
       <h2 className="mb-3 px-4 font-display text-xl text-foreground sm:px-10">
-        {slug ? (
+        {educationSlug ? (
+          <Link to="/freshflix/education/$slug" preload={false} params={{ slug: educationSlug }} search={{ q: '', page: 1 }} className="group/row inline-flex items-center gap-1 transition-colors hover:text-primary">
+            {title}<ChevronRight className="h-5 w-5 text-primary" />
+          </Link>
+        ) : slug ? (
           <Link
             to="/freshflix/category/$slug"
             preload={false}

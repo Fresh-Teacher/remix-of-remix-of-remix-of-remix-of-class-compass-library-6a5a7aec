@@ -1,3 +1,8 @@
+# Fresh TV educational videos
+
+- [x] Integrate 586 validated Beta YouTube lessons with level, class, and subject shelves.
+- [x] Reuse Fresh TV cards, navigation and movie playback; verify desktop, phone, and 75 focused tests.
+
 # Beta library access
 
 - [ ] Extend safe same-origin file access and redirected filenames to Sharebility and Mukalele.
